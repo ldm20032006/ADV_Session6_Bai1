@@ -1,2 +1,140 @@
-body { font-family: system-ui, sans-serif; margin: 24px; }
-label { display: block; margin-bottom: 8px; }
+/* =====================
+   Màu chủ đạo: #b3121b (AGENTS.md #1)
+   ===================== */
+:root {
+  --brand: #b3121b;
+  --brand-dark: #8e0e15;
+  --brand-light: #fdf0f0;
+}
+
+body { font-family: system-ui, sans-serif; margin: 24px; color: #1a1a1a; }
+h1 { margin-bottom: 16px; }
+h2 { margin-top: 0; }
+
+/* Navigation */
+nav { display: flex; gap: 8px; margin-bottom: 24px; }
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.btn-primary:hover { background: var(--brand-dark); }
+
+.btn-secondary {
+  background: #f4f4f4;
+  color: #333;
+  border: 1px solid #ccc;
+  padding: 8px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.btn-secondary:hover { background: #e8e8e8; }
+
+/* Danh sách phòng — thẻ, không bảng (AGENTS.md #3) */
+.room-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.room-card {
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 14px 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.room-card:hover { border-color: var(--brand); }
+
+/* Phòng đang chọn: màu đỏ #b3121b (AGENTS.md #1) */
+.room-card.selected {
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+.room-card strong { font-size: 1rem; }
+.room-card span { font-size: 0.85rem; color: #555; }
+
+/* Form đặt phòng */
+.booking-form { max-width: 420px; }
+.booking-form label { display: block; margin-bottom: 12px; font-weight: 500; }
+.booking-form input {
+  display: block;
+  margin-top: 4px;
+  padding: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+.booking-form .btn-primary { margin-top: 8px; }
+
+/* Thông báo */
+.message { margin-top: 12px; font-weight: 600; color: var(--brand); }
+
+/* Danh sách lịch — thẻ, không bảng (AGENTS.md #3) */
+.booking-list { display: flex; flex-direction: column; gap: 12px; max-width: 600px; }
+
+.booking-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.booking-card.cancelled { opacity: 0.6; background: #f9f9f9; }
+
+.booking-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.booking-card-header strong { font-size: 1rem; }
+
+.status-badge {
+  font-size: 0.8rem;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.status-badge.active { background: #e6f4ea; color: #1e7e34; }
+.status-badge.cancelled { background: #fce8e8; color: var(--brand); }
+
+.booking-card-body {
+  display: flex;
+  gap: 16px;
+  font-size: 0.9rem;
+  color: #444;
+  flex-wrap: wrap;
+}
+
+.btn-cancel {
+  align-self: flex-start;
+  background: #fff;
+  color: var(--brand);
+  border: 1px solid var(--brand);
+  padding: 5px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.btn-cancel:hover { background: var(--brand-light); }
+
+/* Responsive: điện thoại */
+@media (max-width: 480px) {
+  body { margin: 12px; }
+  .room-list { flex-direction: column; }
+  .booking-card-body { flex-direction: column; gap: 4px; }
+}
